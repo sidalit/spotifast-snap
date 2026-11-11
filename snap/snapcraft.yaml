@@ -13,7 +13,7 @@ description: |
   Playback needs Spotify Premium and a Spotify app registration of your own.
   Connect the password-manager-service interface so Spotifast can remember
   your sign-in. Spotifast is not affiliated with Spotify.
-license: MIT
+license: MIT AND LGPL-2.1-or-later AND OFL-1.1 AND ISC
 grade: stable
 confinement: strict
 website: https://spotifast.rocks
