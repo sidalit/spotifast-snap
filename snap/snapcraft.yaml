@@ -1,0 +1,86 @@
+name: spotifast
+base: core26
+version: '0.17.1'
+title: Spotifast
+icon: snap/gui/spotifast.png
+summary: A native Spotify client with Spotify Connect and local playback
+description: |
+  Spotifast is a lightweight Spotify client built with Rust and egui. Browse
+  your library, search the catalogue, play music on this computer, control
+  your other Spotify Connect and Google Cast devices, and use synced lyrics,
+  a Winamp mini player and MilkDrop visuals.
+
+  Playback needs Spotify Premium and a Spotify app registration of your own.
+  Connect the password-manager-service interface so Spotifast can remember
+  your sign-in. Spotifast is not affiliated with Spotify.
+license: MIT
+grade: stable
+confinement: strict
+website: https://spotifast.rocks
+source-code:
+  - https://github.com/crmne/spotifast
+  - https://github.com/sidalit/spotifast-snap
+issues:
+  - https://github.com/crmne/spotifast/issues
+  - https://github.com/sidalit/spotifast-snap/issues
+contact: https://github.com/sidalit/spotifast-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+slots:
+  mpris:
+    interface: mpris
+
+apps:
+  spotifast:
+    command: bin/spotifast
+    extensions: [gnome]
+    autostart: spotifast.desktop
+    slots: [mpris]
+    plugs:
+      - audio-playback
+      - home
+      - network
+      - network-bind
+      - password-manager-service
+      - removable-media
+    environment:
+      PULSE_COOKIE: $SNAP_REAL_HOME/.config/pulse/cookie
+      XDG_STATE_HOME: $SNAP_USER_COMMON/.local/state
+
+parts:
+  spotifast:
+    plugin: rust
+    source: https://github.com/crmne/spotifast.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    build-environment:
+      - CARGO_BUILD_JOBS: $CRAFT_PARALLEL_BUILD_COUNT
+    build-packages:
+      - build-essential
+      - clang
+      - cmake
+      - libasound2-dev
+      - libclang-dev
+      - libgl1-mesa-dev
+      - libpipewire-0.3-dev
+      - libwayland-dev
+      - libxkbcommon-dev
+      - pkg-config
+    stage-packages:
+      - libxkbcommon-x11-0
+    override-build: |
+      cargo fetch --locked
+      projectm_copying="$(find "${CARGO_HOME:-$HOME/.cargo}/git/checkouts" \
+        -path '*/projectm-sys/libprojectM/COPYING' -print -quit)"
+      test -n "$projectm_copying"
+      cargo build --release --locked
+      install -Dm755 target/release/spotifast "$CRAFT_PART_INSTALL/bin/spotifast"
+      install -Dm644 LICENSE assets/fonts/Inter-LICENSE.txt assets/fonts/NotoEmoji-LICENSE.txt \
+        -t "$CRAFT_PART_INSTALL/usr/share/doc/spotifast"
+      install -Dm644 assets/icons/LICENSE.txt \
+        "$CRAFT_PART_INSTALL/usr/share/doc/spotifast/LICENSE.icons"
+      install -Dm644 "$projectm_copying" \
+        "$CRAFT_PART_INSTALL/usr/share/doc/spotifast/COPYING.libprojectM"
