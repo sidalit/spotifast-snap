@@ -11,8 +11,11 @@ description: |
   a Winamp mini player and MilkDrop visuals.
 
   Playback needs Spotify Premium and a Spotify app registration of your own.
-  Connect the password-manager-service interface so Spotifast can remember
-  your sign-in. Spotifast is not affiliated with Spotify.
+  To remember your sign-in in the desktop keyring, connect:
+
+     sudo snap connect spotifast:password-manager-service
+
+  Spotifast is not affiliated with Spotify.
 license: MIT AND LGPL-2.1-or-later AND OFL-1.1 AND ISC
 grade: stable
 confinement: strict
