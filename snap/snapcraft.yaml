@@ -41,7 +41,8 @@ apps:
     command: bin/spotifast
     extensions: [gnome]
     autostart: spotifast.desktop
-    slots: [mpris]
+    slots:
+      - mpris
     plugs:
       - audio-playback
       - home
