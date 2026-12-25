@@ -5,13 +5,25 @@ title: Spotifast
 icon: snap/gui/spotifast.png
 summary: A native Spotify client with Spotify Connect and local playback
 description: |
-  Spotifast is a lightweight Spotify client built with Rust and egui. Browse
-  your library, search the catalogue, play music on this computer, control
-  your other Spotify Connect and Google Cast devices, and use synced lyrics,
-  a Winamp mini player and MilkDrop visuals.
+  Spotifast is a lightweight Spotify client. Browse your library, search the
+  catalogue, play music on this computer, control your other Spotify Connect
+  and Google Cast devices, and use synced lyrics, a Winamp mini player and
+  MilkDrop visuals.
 
-  Playback needs Spotify Premium and a Spotify app registration of your own.
-  To remember your sign-in in the desktop keyring, connect:
+  **Requirements**
+
+  Playback needs Spotify Premium and a Client ID, which you get by registering
+  your own app with Spotify.
+
+  **Getting started**
+
+  Connect your desktop keyring as shown below, then open Spotifast from your
+  application menu, enter your Client ID and sign in.
+
+  **Access**
+
+  Spotifast can play music from your home directory. To stay signed in between
+  sessions, run:
 
      sudo snap connect spotifast:password-manager-service
 
